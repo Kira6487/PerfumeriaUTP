@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Registro | PerfumeríaUTP{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-visual compact" {% if hero_image %}style="background-image: url('{{ hero_image }}')"{% endif %}>
+        <div class="auth-visual-overlay">
+            <p>Cliente UTP</p>
+            <h1>Crear cuenta</h1>
+            <span>Tu catálogo y reservas en un solo lugar.</span>
+        </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="register-title">
+        <div class="auth-card wide">
+            <p class="eyebrow">Registro</p>
+            <h2 id="register-title">Datos del usuario</h2>
+            <form method="post" class="stack-form grid-form">
+                <label>
+                    Usuario
+                    <input name="user_name" maxlength="20" autocomplete="username" required>
+                </label>
+                <label>
+                    Contraseña
+                    <input name="user_password" type="password" maxlength="50" autocomplete="new-password" required>
+                </label>
+                <label>
+                    Primer nombre
+                    <input name="u_pnombre" maxlength="50" required>
+                </label>
+                <label>
+                    Segundo nombre
+                    <input name="u_snombre" maxlength="50">
+                </label>
+                <label>
+                    Primer apellido
+                    <input name="u_papellido" maxlength="50" required>
+                </label>
+                <label>
+                    Segundo apellido
+                    <input name="u_sapellido" maxlength="50">
+                </label>
+                <label>
+                    Fecha de nacimiento
+                    <input name="u_fechanacimiento" type="date">
+                </label>
+                <label>
+                    Género
+                    <select name="gender_id">
+                        <option value="">Sin especificar</option>
+                        {% for gender in genders %}
+                            <option value="{{ gender.gender_id }}">{{ gender.gender_name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Correo
+                    <input name="u_correo" type="email" maxlength="100">
+                </label>
+                <label>
+                    Teléfono
+                    <input name="u_telefono" maxlength="15">
+                </label>
+                <label class="check-row">
+                    <input name="u_estudianteutp" type="checkbox" checked>
+                    Estudiante UTP
+                </label>
+                <button class="primary-button" type="submit">Crear cuenta</button>
+            </form>
+            <p class="auth-switch">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Iniciar sesión</a></p>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo | PerfumeríaUTP{% endblock %}
+
+{% block content %}
+<main class="workspace">
+    <section class="workspace-header">
+        <div>
+            <p class="eyebrow">Panel del cliente</p>
+            <h1>Catálogo de perfumes</h1>
+        </div>
+        <form class="search-bar" method="get" action="{{ url_for('user_dashboard') }}">
+            <input name="q" value="{{ selected.get('q', '') }}" placeholder="Buscar por perfume, marca o familia">
+            <button class="primary-button" type="submit">Buscar</button>
+        </form>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Panel del cliente">
+        <button class="tab-button is-active" data-tab-target="catalogo" type="button">Catálogo</button>
+        <button class="tab-button" data-tab-target="reservas" type="button">Mis reservas</button>
+        <button class="tab-button" data-tab-target="perfil" type="button">Perfil</button>
+    </div>
+
+    <section class="tab-panel is-active" data-tab-panel="catalogo">
+        <form class="filter-band" method="get" action="{{ url_for('user_dashboard') }}">
+            <input type="hidden" name="q" value="{{ selected.get('q', '') }}">
+            <label>
+                Marca
+                <select name="brand">
+                    <option value="">Todas</option>
+                    {% for option in filters.brands %}
+                        <option value="{{ option }}" {% if selected.get('brand') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Familia
+                <select name="family">
+                    <option value="">Todas</option>
+                    {% for option in filters.families %}
+                        <option value="{{ option }}" {% if selected.get('family') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Género
+                <select name="gender">
+                    <option value="">Todos</option>
+                    {% for option in filters.genders %}
+                        <option value="{{ option }}" {% if selected.get('gender') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Concentración
+                <select name="concentration">
+                    <option value="">Todas</option>
+                    {% for option in filters.concentrations %}
+                        <option value="{{ option }}" {% if selected.get('concentration') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="check-row filter-check">
+                <input name="available" value="1" type="checkbox" {% if selected.get('available') == '1' %}checked{% endif %}>
+                Disponible
+            </label>
+            <button class="secondary-button" type="submit">Filtrar</button>
+        </form>
+
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <div class="product-image">
+                        {% if product.image_src %}
+                            <img src="{{ product.image_src }}" alt="{{ product.product_name }}">
+                        {% else %}
+                            <span>{{ product.product_name[:2] }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-meta">
+                            <span>{{ product.brand_name }}</span>
+                            <span>{{ product.family_name }}</span>
+                        </div>
+                        <h2>{{ product.product_name }}</h2>
+                        <p>{{ product.product_description }}</p>
+                        <dl class="spec-list">
+                            <div><dt>Volumen</dt><dd>{{ product.volume|quantity }} ml</dd></div>
+                            <div><dt>Concentración</dt><dd>{{ product.concent_name }}</dd></div>
+                            <div><dt>Disponible</dt><dd>{{ product.disponible|quantity }}</dd></div>
+                        </dl>
+                        <div class="product-action-row">
+                            <strong>{{ product.price|money }}</strong>
+                            <button
+                                class="ghost-button"
+                                type="button"
+                                data-dialog-open
+                                data-product-id="{{ product.product_id }}"
+                                data-product-name="{{ product.product_name }}"
+                                data-product-brand="{{ product.brand_name }}"
+                                data-product-family="{{ product.family_name }}"
+                                data-product-description="{{ product.product_description }}"
+                                data-product-price="{{ product.price|money }}"
+                                data-product-stock="{{ product.stock|quantity }}"
+                                data-product-available="{{ product.disponible|quantity }}"
+                            >Detalle</button>
+                        </div>
+                        <form class="reservation-form" method="post" action="{{ url_for('create_reservation') }}">
+                            <input type="hidden" name="product_id" value="{{ product.product_id }}">
+                            <label>
+                                Cantidad
+                                <input name="quantity" type="number" min="1" max="{{ product.disponible|int }}" value="1" {% if product.disponible <= 0 %}disabled{% endif %}>
+                            </label>
+                            <label>
+                                Fecha
+                                <input name="planning_date" type="date" value="{{ tomorrow.isoformat() }}" min="{{ tomorrow.isoformat() }}" {% if product.disponible <= 0 %}disabled{% endif %}>
+                            </label>
+                            <button class="primary-button" type="submit" {% if product.disponible <= 0 %}disabled{% endif %}>
+                                {% if product.disponible > 0 %}Reservar{% else %}Sin stock{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            {% else %}
+                <p class="empty-state">No se encontraron productos con esos criterios.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="reservas">
+        <div class="section-heading">
+            <h2>Mis reservas</h2>
+            <span>{{ reservations|length }} registros</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reserva</th>
+                        <th>Fecha</th>
+                        <th>Recojo</th>
+                        <th>Estado</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>#{{ reservation.reserv_id }}</td>
+                            <td>{{ reservation.system_date|short_date }}</td>
+                            <td>{{ reservation.planning_date|short_date }}</td>
+                            <td><span class="status-pill status-{{ reservation.status }}">{{ reservation.status_description }}</span></td>
+                            <td>
+                                {% for detail in reservation.details %}
+                                    <div>{{ detail.product_name }} × {{ detail.quantity|quantity }}</div>
+                                {% endfor %}
+                            </td>
+                            <td>{{ reservation.total_amount|money }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="6" class="empty-state">Aún no tienes reservas.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-tab-panel="perfil">
+        <div class="profile-strip">
+            <div>
+                <p class="eyebrow">Cliente</p>
+                <h2>{{ current_user.u_pnombre }} {{ current_user.u_papellido }}</h2>
+                <span>{{ current_user.u_correo or current_user.user_name }}</span>
+            </div>
+            <div>
+                <p>Rol</p>
+                <strong>{{ current_user.role_name }}</strong>
+            </div>
+        </div>
+    </section>
+</main>
+
+<dialog class="product-dialog" id="product-dialog">
+    <form method="dialog">
+        <button class="dialog-close" aria-label="Cerrar">×</button>
+    </form>
+    <p class="eyebrow" id="dialog-brand"></p>
+    <h2 id="dialog-name"></h2>
+    <p id="dialog-description"></p>
+    <dl class="dialog-specs">
+        <div><dt>Familia</dt><dd id="dialog-family"></dd></div>
+        <div><dt>Stock físico</dt><dd id="dialog-stock"></dd></div>
+        <div><dt>Disponible</dt><dd id="dialog-available"></dd></div>
+        <div><dt>Precio</dt><dd id="dialog-price"></dd></div>
+    </dl>
+</dialog>
+{% endblock %}
