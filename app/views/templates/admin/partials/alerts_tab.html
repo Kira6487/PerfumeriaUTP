@@ -1,0 +1,36 @@
+<section class="tab-panel" id="alertas" data-tab-panel="alertas">
+    <div class="section-heading">
+        <h2>Alertas operativas de stock</h2>
+        <span>{{ stock_alerts|length }} productos bajo revisión</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Stock</th>
+                    <th>Pedido</th>
+                    <th>Comprometido</th>
+                    <th>Disponible</th>
+                    <th>Mínimo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in stock_alerts %}
+                    <tr>
+                        <td>{{ alert.product_name }}</td>
+                        <td>{{ alert.stock|quantity }}</td>
+                        <td>{{ alert.pedido|quantity }}</td>
+                        <td>{{ alert.comprometido|quantity }}</td>
+                        <td>{{ alert.disponible|quantity }}</td>
+                        <td>{{ alert.stock_min|quantity }}</td>
+                        <td><span class="stock-badge">{{ alert.estado_stock }}</span></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="empty-state">No hay alertas de stock.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PerfumeríaUTP{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=config.STATIC_VERSION) }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home.index') }}">
+            <span class="brand-mark">K</span>
+            <span>
+                <strong>Kirune</strong>
+                <small>PerfumeríaUTP</small>
+            </span>
+        </a>
+
+        {% if current_user %}
+            <nav class="nav-links" aria-label="Navegación principal">
+                {% if current_user.admin %}
+                    <a href="{{ url_for('admin.dashboard') }}#stock">Stock</a>
+                    <a href="{{ url_for('admin.dashboard') }}#reservas">Reservas</a>
+                    <a href="{{ url_for('admin.dashboard') }}#entregas">Entregas</a>
+                    <a href="{{ url_for('admin.dashboard') }}#ingresos">Ingresos</a>
+                    <a href="{{ url_for('admin.dashboard') }}#pedidos">Pedidos</a>
+                {% else %}
+                    <a href="{{ url_for('customer.dashboard') }}#catalogo">Catálogo</a>
+                    <a href="{{ url_for('customer.dashboard') }}#reservas">Mis reservas</a>
+                {% endif %}
+            </nav>
+            <div class="account-chip">
+                <span>{{ current_user.u_pnombre }}</span>
+                <a href="{{ url_for('auth.logout') }}">Salir</a>
+            </div>
+        {% endif %}
+    </header>
+
+    <div class="flash-stack" aria-live="polite">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">
+                    <span>{{ message }}</span>
+                    <button type="button" class="flash-close" aria-label="Cerrar">×</button>
+                </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <script type="module" src="{{ url_for('static', filename='js/main.js', v=config.STATIC_VERSION) }}"></script>
+</body>
+</html>

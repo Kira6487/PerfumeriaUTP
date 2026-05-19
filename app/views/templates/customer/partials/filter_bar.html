@@ -1,0 +1,44 @@
+<form class="filter-band" method="get" action="{{ url_for('customer.dashboard') }}">
+    <input type="hidden" name="q" value="{{ selected.get('q', '') }}">
+    <label>
+        Marca
+        <select name="brand">
+            <option value="">Todas</option>
+            {% for option in filters.brands %}
+                <option value="{{ option }}" {% if selected.get('brand') == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Familia
+        <select name="family">
+            <option value="">Todas</option>
+            {% for option in filters.families %}
+                <option value="{{ option }}" {% if selected.get('family') == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Género
+        <select name="gender">
+            <option value="">Todos</option>
+            {% for option in filters.genders %}
+                <option value="{{ option }}" {% if selected.get('gender') == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Concentración
+        <select name="concentration">
+            <option value="">Todas</option>
+            {% for option in filters.concentrations %}
+                <option value="{{ option }}" {% if selected.get('concentration') == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label class="check-row filter-check">
+        <input name="available" value="1" type="checkbox" {% if selected.get('available') == '1' %}checked{% endif %}>
+        Disponible
+    </label>
+    <button class="secondary-button" type="submit">Filtrar</button>
+</form>

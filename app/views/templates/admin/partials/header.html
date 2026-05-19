@@ -1,0 +1,12 @@
+<section class="workspace-header">
+    <div>
+        <p class="eyebrow">Panel administrativo</p>
+        <h1>Logística de inventario</h1>
+    </div>
+    <div class="admin-summary">
+        <div><span>Stock</span><strong>{{ metrics.stock_total|quantity }}</strong></div>
+        <div><span>Disponible</span><strong>{{ metrics.disponible_total|quantity }}</strong></div>
+        <div><span>Comprometido</span><strong>{{ metrics.comprometido_total|quantity }}</strong></div>
+        <div><span>Abiertas</span><strong>{{ metrics.reservas_abiertas }}</strong></div>
+    </div>
+</section>

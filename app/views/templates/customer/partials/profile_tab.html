@@ -1,0 +1,13 @@
+<section class="tab-panel" id="perfil" data-tab-panel="perfil">
+    <div class="profile-strip">
+        <div>
+            <p class="eyebrow">Cliente</p>
+            <h2>{{ current_user.u_pnombre }} {{ current_user.u_papellido }}</h2>
+            <span>{{ current_user.u_correo or current_user.user_name }}</span>
+        </div>
+        <div>
+            <p>Rol</p>
+            <strong>{{ current_user.role_name }}</strong>
+        </div>
+    </div>
+</section>

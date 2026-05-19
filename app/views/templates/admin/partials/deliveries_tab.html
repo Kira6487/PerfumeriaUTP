@@ -1,0 +1,26 @@
+<section class="tab-panel" id="entregas" data-tab-panel="entregas">
+    <div class="section-heading">
+        <h2>Reservas aprobadas</h2>
+        <span>{{ approved_reservations|length }} listas para entrega</span>
+    </div>
+    <div class="reservation-list">
+        {% for reservation in approved_reservations %}
+            <article class="reservation-block">
+                <div class="reservation-head">
+                    <div>
+                        <p class="eyebrow">Aprobada #{{ reservation.reserv_id }}</p>
+                        <h3>{{ reservation.customer_name }}</h3>
+                        <span>{{ reservation.total_quantity|quantity }} unidades comprometidas</span>
+                    </div>
+                    <form class="delivery-form" method="post" action="{{ url_for('admin.register_delivery', reserv_id=reservation.reserv_id) }}">
+                        <input name="delivery_date" type="date" value="{{ today.isoformat() }}">
+                        <button class="primary-button" type="submit">Registrar entrega y salida</button>
+                    </form>
+                </div>
+                {% include "admin/partials/reservation_lines.html" %}
+            </article>
+        {% else %}
+            <p class="empty-state">No hay reservas aprobadas pendientes de entrega.</p>
+        {% endfor %}
+    </div>
+</section>

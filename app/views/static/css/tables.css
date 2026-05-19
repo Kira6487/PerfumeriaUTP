@@ -1,0 +1,40 @@
+.table-search { width: min(320px, 100%); }
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+table {
+    width: 100%;
+    min-width: 840px;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    color: var(--muted);
+    background: #fbfcfa;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+tbody tr:hover { background: rgba(220, 238, 229, 0.35); }
+.status-pill, .stock-badge {
+    display: inline-flex;
+    min-width: 88px;
+    justify-content: center;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+.status-O { background: rgba(184, 137, 50, 0.18); color: #7a551a; }
+.status-A { background: rgba(15, 107, 85, 0.16); color: var(--forest-dark); }
+.status-C { background: rgba(20, 33, 61, 0.12); color: var(--ink); }
+.status-D { background: rgba(196, 93, 83, 0.16); color: #8d3028; }

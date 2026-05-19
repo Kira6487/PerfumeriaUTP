@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Administración | PerfumeríaUTP{% endblock %}
+
+{% block content %}
+<main class="workspace admin-workspace">
+    {% include "admin/partials/header.html" %}
+    {% include "admin/partials/tabs.html" %}
+    {% include "admin/partials/stock_tab.html" %}
+    {% include "admin/partials/open_reservations_tab.html" %}
+    {% include "admin/partials/deliveries_tab.html" %}
+    {% include "admin/partials/income_tab.html" %}
+    {% include "admin/partials/purchase_orders_tab.html" %}
+    {% include "admin/partials/alerts_tab.html" %}
+    {% include "admin/partials/history_tab.html" %}
+</main>
+{% endblock %}

@@ -1,0 +1,38 @@
+<section class="tab-panel is-active" id="stock" data-tab-panel="stock">
+    <div class="section-heading">
+        <h2>Stock actual</h2>
+        <input class="table-search" data-table-search="stock-table" placeholder="Filtrar tabla">
+    </div>
+    <div class="table-wrap">
+        <table id="stock-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Marca</th>
+                    <th>Stock</th>
+                    <th>Pedido</th>
+                    <th>Comprometido</th>
+                    <th>Disponible</th>
+                    <th>Precio</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in stock_rows %}
+                    <tr>
+                        <td>{{ row.product_name }}</td>
+                        <td>{{ row.brand_name }}</td>
+                        <td>{{ row.stock|quantity }}</td>
+                        <td>{{ row.pedido|quantity }}</td>
+                        <td>{{ row.comprometido|quantity }}</td>
+                        <td>{{ row.disponible|quantity }}</td>
+                        <td>{{ row.price|money }}</td>
+                        <td>{{ row.cost|money }}</td>
+                        <td><span class="stock-badge">{{ row.estado_stock or "Normal" }}</span></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

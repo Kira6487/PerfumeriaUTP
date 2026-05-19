@@ -1,0 +1,38 @@
+<section class="tab-panel" id="historial" data-tab-panel="historial">
+    <div class="section-heading">
+        <h2>Historial de reservas</h2>
+        <span>{{ all_reservations|length }} registros</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reserva</th>
+                    <th>Cliente</th>
+                    <th>Recojo</th>
+                    <th>Estado</th>
+                    <th>Productos</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in all_reservations %}
+                    <tr>
+                        <td>#{{ reservation.reserv_id }}</td>
+                        <td>{{ reservation.customer_name }}</td>
+                        <td>{{ reservation.planning_date|short_date }}</td>
+                        <td><span class="status-pill status-{{ reservation.status }}">{{ reservation.status_description }}</span></td>
+                        <td>
+                            {% for detail in reservation.details %}
+                                <div>{{ detail.product_name }} x {{ detail.quantity|quantity }}</div>
+                            {% endfor %}
+                        </td>
+                        <td>{{ reservation.total_amount|money }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="empty-state">No hay historial de reservas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

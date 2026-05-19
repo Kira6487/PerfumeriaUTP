@@ -1,0 +1,8 @@
+<ul class="line-list">
+    {% for detail in reservation.details %}
+        <li>
+            <span>{{ detail.product_name }}</span>
+            <strong>{{ detail.quantity|quantity }} und · {{ detail.subtotal|money }}</strong>
+        </li>
+    {% endfor %}
+</ul>

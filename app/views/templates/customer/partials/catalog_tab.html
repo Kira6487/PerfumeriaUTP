@@ -1,0 +1,10 @@
+<section class="tab-panel is-active" id="catalogo" data-tab-panel="catalogo">
+    {% include "customer/partials/filter_bar.html" %}
+    <div class="product-grid">
+        {% for product in products %}
+            {% include "customer/partials/product_card.html" %}
+        {% else %}
+            <p class="empty-state">No se encontraron productos con esos criterios.</p>
+        {% endfor %}
+    </div>
+</section>

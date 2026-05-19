@@ -1,0 +1,35 @@
+<section class="tab-panel" id="pedidos" data-tab-panel="pedidos">
+    <div class="logistics-grid">
+        <article class="report-block">
+            <h2>Registrar pedido pendiente</h2>
+            <form class="stack-form" method="post" action="{{ url_for('admin.register_purchase_order') }}">
+                <label>
+                    Producto
+                    <select name="product_id" required>
+                        {% for product in products %}
+                            <option value="{{ product.product_id }}">{{ product.product_name }} · pedido actual {{ product.pedido|quantity }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Cantidad pedida<input name="quantity" type="number" min="1" step="1" required></label>
+                <button class="primary-button" type="submit">Aumentar pedido</button>
+            </form>
+        </article>
+        <article class="report-block">
+            <h2>Recibir pedido</h2>
+            <form class="stack-form" method="post" action="{{ url_for('admin.receive_purchase_order') }}">
+                <label>
+                    Producto
+                    <select name="product_id" required>
+                        {% for product in products %}
+                            <option value="{{ product.product_id }}">{{ product.product_name }} · pedido {{ product.pedido|quantity }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Cantidad recibida<input name="quantity" type="number" min="1" step="1" required></label>
+                <label>Costo unitario<input name="cost" type="number" min="0" step="0.01" required></label>
+                <button class="primary-button" type="submit">Recibir e ingresar</button>
+            </form>
+        </article>
+    </div>
+</section>

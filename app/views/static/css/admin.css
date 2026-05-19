@@ -1,0 +1,73 @@
+.admin-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(110px, 1fr));
+    gap: 10px;
+}
+.admin-summary div {
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.76);
+}
+.admin-summary strong, .admin-summary span { display: block; }
+.admin-summary span { color: var(--muted); }
+.admin-summary strong { margin-top: 6px; font-size: 1.4rem; }
+
+.section-heading, .reservation-head, .button-row, .delivery-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.section-heading { margin-bottom: 16px; }
+.section-heading h2, .reservation-block h3, .report-block h2 { margin: 0; }
+.section-heading span { color: var(--muted); }
+
+.reservation-list { display: grid; gap: 14px; }
+.reservation-block {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 8px 22px rgba(20, 33, 61, 0.06);
+}
+.reservation-head h3 { margin-top: 4px; font-size: 1.2rem; }
+.button-row form, .delivery-form { margin: 0; }
+.delivery-form { flex-wrap: wrap; }
+.delivery-form input { width: 170px; }
+
+.line-list, .metric-list {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.line-list li, .metric-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+.admin-form {
+    grid-template-columns: minmax(240px, 1fr) minmax(120px, 180px) minmax(150px, 200px) auto;
+    align-items: end;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.logistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.report-block {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.report-block h2 { font-size: 1.1rem; }

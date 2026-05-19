@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo | PerfumeríaUTP{% endblock %}
+
+{% block content %}
+<main class="workspace">
+    {% include "customer/partials/header.html" %}
+    {% include "customer/partials/tabs.html" %}
+    {% include "customer/partials/catalog_tab.html" %}
+    {% include "customer/partials/reservations_tab.html" %}
+    {% include "customer/partials/profile_tab.html" %}
+</main>
+
+{% include "customer/partials/product_dialog.html" %}
+{% endblock %}

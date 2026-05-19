@@ -1,0 +1,30 @@
+<section class="tab-panel" id="reservas" data-tab-panel="reservas">
+    <div class="section-heading">
+        <h2>Reservas abiertas</h2>
+        <span>{{ open_reservations|length }} pendientes de aprobación</span>
+    </div>
+    <div class="reservation-list">
+        {% for reservation in open_reservations %}
+            <article class="reservation-block">
+                <div class="reservation-head">
+                    <div>
+                        <p class="eyebrow">Reserva #{{ reservation.reserv_id }}</p>
+                        <h3>{{ reservation.customer_name }}</h3>
+                        <span>{{ reservation.planning_date|short_date }} · {{ reservation.total_amount|money }}</span>
+                    </div>
+                    <div class="button-row">
+                        <form method="post" action="{{ url_for('admin.approve_reservation', reserv_id=reservation.reserv_id) }}">
+                            <button class="primary-button" type="submit">Aprobar y comprometer</button>
+                        </form>
+                        <form method="post" action="{{ url_for('admin.cancel_reservation', reserv_id=reservation.reserv_id) }}">
+                            <button class="danger-button" type="submit">Cancelar</button>
+                        </form>
+                    </div>
+                </div>
+                {% include "admin/partials/reservation_lines.html" %}
+            </article>
+        {% else %}
+            <p class="empty-state">No hay reservas abiertas.</p>
+        {% endfor %}
+    </div>
+</section>
